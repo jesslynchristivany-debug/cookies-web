@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Footer Page</title>
+</head>
+<body>
+
+    <footer class="footer" id="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <a class="footer-brand" href="index home.html" aria-label="Dough Lab home">
+            <img src="https://doughlab.com/cdn/shop/t/15/assets/logo.svg?v=121428773682665398621713323470" alt="Dough Lab" />
+          </a>
+          <div style="font-size:14px; font-weight:700; letter-spacing:1px; margin-top: 10px;">+62 811 8127 708</div>
+        </div>
+
+        <div class="footer-links" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 20px 0;">
+          <a href="cookies.html">Our Cookies</a>
+          <a href="contact.html">Join Our Team</a>
+          <a href="faq.html">Shipping Policy</a>
+          <a href="story.html">Our Story</a>
+          <a href="faq.html">Privacy Policy</a>
+          <a href="index home.html">Gifts & Events</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+
+        <div class="footer-bottom">
+          <div>INSTAGRAM • FACEBOOK • TIKTOK</div>
+          <div style="margin-top: 10px;">© 2026 DOUGH LAB. ALL RIGHTS RESERVED.</div>
+        </div>
+    </footer>
+ <script>
+ </script>
+const overlay = document.getElementById('overlay');
+    const sideMenu = document.getElementById('sideMenu');
+    const openMenu = document.getElementById('openMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    function openSideMenu() {
+      sideMenu.classList.add('open');
+      overlay.classList.add('show');
+      sideMenu.setAttribute('aria-hidden', 'false');
+    }
+    function closeSideMenu() {
+      sideMenu.classList.remove('open');
+      overlay.classList.remove('show');
+      sideMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    openMenu.addEventListener('click', openSideMenu);
+    closeMenu.addEventListener('click', closeSideMenu);
+    overlay.addEventListener('click', () => {
+      closeSideMenu();
+      closeModal();
+    });
+    document.querySelectorAll('[data-close-menu]').forEach(el => {
+      el.addEventListener('click', closeSideMenu);
+    });
+
+    const modal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const detailCloseBtn = document.getElementById('detailCloseBtn');
+    const detailBuyBtn = document.getElementById('detailBuyBtn');
+
+    const detailTitle = document.getElementById('detailTitle');
+    const detailName = document.getElementById('detailName');
+    const detailPrice = document.getElementById('detailPrice');
+    const detailCopy = document.getElementById('detailCopy');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailImage = document.getElementById('detailImage');
+
+    function openModal(data) {
+      detailTitle.textContent = 'COOKIE DETAIL';
+      detailName.textContent = data.title || '';
+      detailPrice.textContent = data.price || '';
+      detailCopy.textContent = data.copy || '';
+      detailDesc.textContent = data.desc || '';
+      detailImage.src = data.image || '';
+      detailImage.alt = data.title || 'Cookie detail';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      overlay.classList.add('show');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.open-detail').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModal({
+          title: btn.dataset.title,
+          price: btn.dataset.price,
+          image: btn.dataset.image,
+          copy: btn.dataset.copy,
+          desc: btn.dataset.desc
+        });
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    detailCloseBtn.addEventListener('click', closeModal);
+    detailBuyBtn.addEventListener('click', () => {
+      document.getElementById('cookies').scrollIntoView({ behavior: 'smooth' });
+      closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSideMenu();
+        closeModal();
+      }
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.cookie-card').forEach(card => {
+        card.addEventListener('click', () => {
+            alert("Are you interested in the DOUGH LAB? Order now!");
+        });
+    });
+</script>
+ </script>
+</body>
+</html>
